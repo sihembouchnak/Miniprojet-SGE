@@ -1,12 +1,15 @@
 package com.example.sge;
 
 import org.springframework.boot.SpringApplication;
-import org.springframework.boot.autoconfigure.SpringBootApplication;
 
-@SpringBootApplication
-public class APP{
+/**
+ * Classe historique (non utilisée).
+ * Le point d'entrée Spring Boot est {@link SgeApplication}.
+ */
+public class APP {
 
     public static void main(String[] args) {
         SpringApplication.run(SgeApplication.class, args);
     }
 }
+

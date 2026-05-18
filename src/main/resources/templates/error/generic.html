@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title th:text="${title}">Erreur</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background:#f6f7fb; }
+        .container { max-width: 720px; margin: 60px auto; background: white; padding: 28px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.08);} 
+        h1 { color:#1f2a44; margin-top:0; }
+        p { color:#4b5563; line-height:1.5; }
+        .meta { color:#6b7280; margin: 14px 0 22px; }
+        a { display:inline-block; padding:10px 14px; background:#2563eb; color:white; border-radius:8px; text-decoration:none; }
+        a:hover { background:#1d4ed8; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1 th:text="${title}">Une erreur inattendue</h1>
+    <p th:text="${message}">Une erreur inattendue s’est produite. Veuillez réessayer plus tard.</p>
+    <div class="meta" th:text="${status + ' (Erreur)'}">500 (Erreur)</div>
+    <a th:href="${backUrl}">Retour à l’accueil</a>
+</div>
+</body>
+</html>
+

@@ -1,19 +1,10 @@
-# TODO - Fix Spring Boot warnings (open-in-view, AuthenticationProvider/UserDetailsService, Mockito agent)
+# TODO
 
-## Step 1
-- [x] Understand repo structure and locate relevant Spring/JPA/Security config files.
+- [ ] (1) Comprendre la cause du /error whitelabel (recherche côté code)
+- [x] (2) Identifier qu’il n’existe pas de mapping explicite pour `/error`
+- [x] (3) Mettre à jour `application.properties` pour désactiver la whitelabel (`server.error.whitelabel.enabled=false`)
+- [x] (4) Ajouter un contrôleur `CustomErrorController` qui mappe `/error` et renvoie une vue Thymeleaf (404 + page générique)
+- [x] (5) Créer les templates Thymeleaf : `templates/error/404.html` et `templates/error/generic.html`
 
-## Step 2 (Plan approval)
-- [ ] Create/confirm edit plan:
-  - [ ] Disable `spring.jpa.open-in-view` to remove the `JpaWebConfiguration` warning.
-  - [ ] Adjust Spring Security configuration to remove the AuthenticationProvider/UserDetailsService warning.
-  - [ ] Configure Mockito agent/instrumentation to remove self-attaching agent warnings.
+- [ ] (6) Lancer l’app et tester une URL inexistante pour valider le rendu
 
-## Step 3
-- [ ] Apply code/config edits.
-
-## Step 4
-- [ ] Run `mvn test`.
-
-## Step 5
-- [ ] Verify warnings are gone and update TODO status.

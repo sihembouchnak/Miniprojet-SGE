@@ -1,55 +1,25 @@
 package com.example.sge.controller;
 
 import com.example.sge.model.Note;
-import com.example.sge.service.NoteService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
+import com.example.sge.repository.NoteRepository;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/notes")
 public class NoteController {
 
-    @Autowired
-    private NoteService noteService;
+    private final NoteRepository noteRepository;
+
+    public NoteController(NoteRepository noteRepository) {
+        this.noteRepository = noteRepository;
+    }
 
     @PostMapping
-    public ResponseEntity<Note> ajouter(@RequestBody Note note) {
-        Note saved = noteService.ajouterNote(note);
-        return ResponseEntity.status(201).body(saved);
-    }
-
-    @GetMapping("/etudiant/{id}")
-    public ResponseEntity<List<Note>> listerParEtudiant(
-            @PathVariable Long id) {
-        return ResponseEntity.ok(noteService.listerParEtudiant(id));
-    }
-
-    @GetMapping("/module/{id}")
-    public ResponseEntity<List<Note>> listerParModule(
-            @PathVariable Long id) {
-        return ResponseEntity.ok(noteService.listerParModule(id));
-    }
-
-    @GetMapping("/moyenne/{etudiantId}")
-    public ResponseEntity<Double> moyenne(
-            @PathVariable Long etudiantId) {
-        return ResponseEntity.ok(noteService.calculerMoyenne(etudiantId));
-    }
-
-    @PutMapping("/{id}")
-    public ResponseEntity<Note> modifier(
-            @PathVariable Long id,
-            @RequestBody Note note) {
-        return ResponseEntity.ok(noteService.modifier(id, note));
-    }
-
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> supprimer(
-            @PathVariable Long id) {
-        noteService.supprimer(id);
-        return ResponseEntity.noContent().build();
+    public Note ajouter(@RequestBody Note n) {
+        return noteRepository.save(n);
     }
 }
+
