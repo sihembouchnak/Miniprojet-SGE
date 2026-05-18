@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Ajouter une note</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 1rem; }
+        form { max-width: 500px; }
+        label { display: block; margin-top: 1rem; }
+        select, input { width: 100%; padding: 0.5rem; margin-top: 0.25rem; }
+        button { margin-top: 1rem; padding: 0.75rem 1.25rem; background:#1f4e78; color:white; border:none; cursor:pointer; }
+        a { display:inline-block; margin-top:1rem; color:#1f4e78; }
+    </style>
+</head>
+<body>
+<div th:replace="../fragments/header :: header"></div>
+<h2>Ajouter une note</h2>
+<form th:action="@{/notes/form}" th:object="${note}" method="post">
+    <label for="etudiant">Étudiant</label>
+    <select id="etudiant" name="etudiant.id" required>
+        <option value="" disabled selected>Sélectionner un étudiant</option>
+        <option th:each="etudiant : ${etudiants}"
+                th:value="${etudiant.id}"
+                th:text="${etudiant.nom} + ' ' + ${etudiant.prenom}">
+        </option>
+    </select>
+
+    <label for="module">Module</label>
+    <select id="module" name="module.id" required>
+        <option value="" disabled selected>Sélectionner un module</option>
+        <option th:each="module : ${modules}"
+                th:value="${module.id}"
+                th:text="${module.nom} + ' (' + ${module.coefficient} + ')'"></option>
+    </select>
+
+    <label for="valeur">Valeur de la note</label>
+    <input id="valeur" type="number" step="0.01" min="0" max="20" th:field="*{valeur}" required />
+
+    <button type="submit">Enregistrer</button>
+</form>
+<a th:href="@{/bulletins}">Retour à la liste des bulletins</a>
+<div th:replace="../fragments/footer :: footer"></div>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<section th:fragment="header">
+    <header style="padding: 1rem; background: #1f4e78; color: white; display:flex; justify-content:space-between; align-items:center;">
+        <div>
+            <h1 style="margin:0;">SGE - Système de Gestion des Étudiants</h1>
+            <p style="margin:0.25rem 0 0;">Bulletins et notes</p>
+        </div>
+        <div style="text-align:right;">
+            <span>Utilisateur : <strong th:text="${#authentication.name}">username</strong></span>
+        </div>
+    </header>
+</section>

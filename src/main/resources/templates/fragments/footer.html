@@ -1,0 +1,8 @@
+<section th:fragment="footer">
+    <footer style="padding:1rem; background:#f2f2f2; margin-top:2rem; display:flex; justify-content:space-between; align-items:center;">
+        <span>Ce bulletin est généré automatiquement par le Système de Gestion des Étudiants (SGE).</span>
+        <form th:action="@{/logout}" method="post" style="margin:0;">
+            <button type="submit">Déconnexion</button>
+        </form>
+    </footer>
+</section>

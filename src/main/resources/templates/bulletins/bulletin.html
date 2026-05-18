@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Bulletin de notes</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 1rem; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        th, td { padding: 0.75rem; border: 1px solid #ccc; }
+        th { background: #f4f4f4; }
+        .summary { margin-top: 1rem; width: 100%; }
+        .summary td { padding: 0.5rem; }
+        .return-link { margin-top: 1rem; display:inline-block; padding:0.5rem 1rem; background:#1f4e78; color:white; text-decoration:none; border-radius:4px; }
+    </style>
+</head>
+<body>
+<div th:replace="../fragments/header :: header"></div>
+<h2>Bulletin de notes</h2>
+<div>
+    <p><strong>Étudiant :</strong> <span th:text="${bulletin.etudiant.nom.toUpperCase()} + ' ' + bulletin.etudiant.prenom">Nom Prénom</span></p>
+    <p><strong>Groupe :</strong> <span th:text="${bulletin.etudiant.groupe}">Groupe</span></p>
+    <p><strong>Filière :</strong> <span th:text="${bulletin.etudiant.filiere != null ? bulletin.etudiant.filiere.nom + ' — ' + bulletin.etudiant.filiere.niveau : 'N/A'}">Filière</span></p>
+    <p><strong>Année Universitaire :</strong> 2025 – 2026</p>
+</div>
+<table>
+    <thead>
+    <tr>
+        <th>Module</th>
+        <th>Coefficient</th>
+        <th>Note</th>
+        <th>Somme</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="note : ${bulletin.notes}">
+        <td th:text="${note.module.nom}">Module</td>
+        <td th:text="${note.module.coefficient}">0</td>
+        <td th:text="${#numbers.formatDecimal(note.valeur, 1, 2)}">0.00</td>
+        <td th:text="${#numbers.formatDecimal(note.valeur * note.module.coefficient, 1, 2)}">0.00</td>
+    </tr>
+    <tr>
+        <td><strong>Total</strong></td>
+        <td th:text="${totalCoefficients}">0</td>
+        <td></td>
+        <td th:text="${#numbers.formatDecimal(totalSomme, 1, 2)}">0.00</td>
+    </tr>
+    </tbody>
+</table>
+<table class="summary">
+    <tr>
+        <td><strong>Moyenne Générale</strong></td>
+        <td th:text="${#numbers.formatDecimal(bulletin.moyenneGenerale, 1, 2)}">0.00</td>
+    </tr>
+    <tr>
+        <td><strong>Mention</strong></td>
+        <td th:text="${bulletin.mention}">Mention</td>
+    </tr>
+    <tr>
+        <td><strong>Résultat</strong></td>
+        <td th:text="${bulletin.admis} ? 'ADMIS' : 'AJOURNÉ'">Statut</td>
+    </tr>
+</table>
+<p>Ce bulletin est généré automatiquement par le Système de Gestion des Étudiants (SGE). Il récapitule les notes obtenues au titre de l'année universitaire en cours et est consultable à tout moment via l'interface web du projet.</p>
+<a class="return-link" th:href="@{/bulletins}">Retour vers la liste</a>
+<div th:replace="../fragments/footer :: footer"></div>
+</body>
+</html>

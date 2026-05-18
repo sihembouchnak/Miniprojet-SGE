@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8" />
+    <title>Liste des bulletins</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 1rem; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        th, td { padding: 0.75rem; border: 1px solid #ccc; }
+        th { background: #f4f4f4; }
+        .admis { background: #e2f7e2; }
+        .ajourne { background: #f9d6d6; }
+        .actions { margin-top: 1rem; }
+        .actions a { display: inline-block; padding: 0.5rem 1rem; background: #1f4e78; color: white; text-decoration: none; border-radius: 4px; }
+    </style>
+</head>
+<body>
+<div th:replace="../fragments/header :: header"></div>
+<h2>Liste des bulletins</h2>
+<div class="actions">
+    <a th:if="${#authorization.expression('hasRole(''ADMIN'')')}"
+       th:href="@{/notes/form}">Ajouter une note</a>
+</div>
+<table>
+    <thead>
+    <tr>
+        <th>Nom</th>
+        <th>Prénom</th>
+        <th>Groupe</th>
+        <th>Filière</th>
+        <th>Moyenne</th>
+        <th>Mention</th>
+        <th>Statut</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="bulletin : ${bulletins}"
+        th:classappend="${bulletin.admis} ? 'admis' : 'ajourne'">
+        <td th:text="${bulletin.etudiant.nom}">Nom</td>
+        <td th:text="${bulletin.etudiant.prenom}">Prénom</td>
+        <td th:text="${bulletin.etudiant.groupe}">Groupe</td>
+        <td th:text="${bulletin.etudiant.filiere != null ? bulletin.etudiant.filiere.nom : 'N/A'}">Filière</td>
+        <td th:text="${#numbers.formatDecimal(bulletin.moyenneGenerale, 1, 2)}">0.00</td>
+        <td th:text="${bulletin.mention}">Mention</td>
+        <td th:text="${bulletin.admis} ? 'Admis' : 'Ajourné'">Statut</td>
+        <td><a th:href="@{/bulletins/{id}(id=${bulletin.etudiant.id})}">Voir bulletin</a></td>
+    </tr>
+    </tbody>
+</table>
+<div th:replace="../fragments/footer :: footer"></div>
+</body>
+</html>
